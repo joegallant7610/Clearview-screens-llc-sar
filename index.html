@@ -1169,6 +1169,17 @@ value="Thank you for contacting Clearview Screens LLC! We have received your est
         page_path: window.location.pathname
       });
     });
+  
+    document.addEventListener('submit', function (event) {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement) || typeof gtag !== 'function') return;
+      gtag('event', 'generate_lead', {
+        contact_method: 'form',
+        form_action: form.getAttribute('action') || '',
+        page_path: window.location.pathname
+      });
+    }, true);
+
   </script>
 
 </body>
