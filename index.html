@@ -1154,5 +1154,22 @@ value="Thank you for contacting Clearview Screens LLC! We have received your est
   </form>
 </section>
 <!-- END CLEARVIEW ESTIMATE FORM -->
+
+  <!-- ClearView lead-intent tracking: phone and email link clicks -->
+  <script>
+    document.addEventListener('click', function (event) {
+      const link = event.target.closest('a[href]');
+      if (!link || typeof gtag !== 'function') return;
+      const href = link.getAttribute('href') || '';
+      const method = href.startsWith('tel:') ? 'phone' : (href.startsWith('mailto:') ? 'email' : '');
+      if (!method) return;
+      gtag('event', 'generate_lead', {
+        contact_method: method,
+        link_url: href,
+        page_path: window.location.pathname
+      });
+    });
+  </script>
+
 </body>
 </html>
