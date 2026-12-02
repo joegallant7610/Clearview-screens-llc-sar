@@ -539,7 +539,7 @@
 
         <div class="hero-trust">
           <span><b>Locally owned</b> · Ellenton, FL</span>
-          <span><b>Licensed &amp; Insured</b> for screen &amp; aluminum work</span>
+          <span><b>Free Estimates</b> by phone or text</span>
         </div>
       </div>
 
@@ -897,21 +897,29 @@
 
     
           <section id="reviews">
-      <div class="section-label">Customer Reviews</div>
-      <h2 class="section-title">What Our Customers Say About Us</h2>
+      <div class="section-label">Customer Feedback</div>
+      <h2 class="section-title">Help Other Homeowners Find a Reliable Local Screen Company</h2>
       <p class="section-intro">
-        See why homeowners trust Clearview Screens LLC for pool cage
-        rescreening, screen repairs and aluminum work.
+        If ClearView has completed screen repair, pool cage rescreening, lanai
+        or aluminum work at your home, an honest Google review helps other
+        Southwest Florida homeowners make an informed choice.
       </p>
 
-      <div id="reviewsWidgetContainer">
-        <iframe
-          id="reviewsWidget"
-          style="width: 100%; border: none; min-height: 300px;"
-          title="Reviews Widget">
-        </iframe>
+      <div class="cta-box">
+        <div>
+          <h3>Share Your Experience</h3>
+          <p class="cta-small">
+            We appreciate your feedback—good, bad or in between. It helps us
+            keep improving our work and customer service.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://search.google.com/local/writereview?placeid=ChIJ2V4jzIXCGmARpUZLARCX5G8"
+             class="btn-primary" target="_blank" rel="noopener noreferrer">Write a Google Review</a>
+          <a href="tel:+19413361836" class="btn-ghost">Call / Text ClearView</a>
+        </div>
       </div>
-          </section>
+    </section>
       <section id="contact"><div class="section-label">Get a quote</div>
       <h2 class="section-title">Ready to Freshen Up Your Pool Cage or Lanai?</h2>
 
@@ -952,46 +960,6 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
-  </script><script>
-(function() {
-  function getPageSizeForWidth(width) {
-    if (width < 450) return 1;
-    if (width < 675) return 2;
-    if (width < 918) return 3;
-    if (width < 1144) return 4;
-    return 5;
-  }
-
-  function setIframeSrc() {
-    const iframe = document.getElementById("reviewsWidget");
-    const container = document.getElementById("reviewsWidgetContainer");
-
-    if (!iframe || !container) return;
-
-    const width = container.offsetWidth;
-    if (width === 0) return;
-
-    const pageSize = getPageSizeForWidth(width);
-
-    const expectedSrc =
-      "https://www.localmarketingmanager.com/api/reviews/clearview-screens-llc-review-widget?pageSize=" + pageSize;
-
-    if (iframe.src !== expectedSrc) {
-      iframe.src = expectedSrc;
-    }
-  }
-
-  function init() {
-    setIframeSrc();
-    window.addEventListener("resize", setIframeSrc);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
-})();
   </script>
   
 <!-- CLEARVIEW SCREENS - FREE ESTIMATE REQUEST FORM -->
