@@ -1,0 +1,34 @@
+name: Publish reviewed Grow Pilot guides
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: clearview-guides
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build checked guide pages
+        run: python3 .github/scripts/guides.py
+      - name: Publish only generated pages and navigation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -d guides ]; then
+            git add guides index.html sitemap.xml
+            if ! git diff --cached --quiet; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -m "Publish weekly ClearView homeowner guide"
+              git push origin HEAD:main
+            fi
+            if ! curl -fsSL https://www.clearviewscreensllc.com/guides/ | cmp -s - guides/index.html; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+            fi
+          fi
