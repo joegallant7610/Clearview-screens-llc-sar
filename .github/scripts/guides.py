@@ -25,7 +25,8 @@ def render(items):
     for item in items:
         day=date.fromisoformat(item['day']).isoformat()
         target=OUT/(day+'.html')
-        if target.exists():continue
+        refresh=item.get("refresh") is True
+        if target.exists() and (not refresh or 'data-optimized="1"' in target.read_text()):continue
         service=item['service']
         if not re.fullmatch(r'/[a-z0-9-]+\.html',service) or not Path(service[1:]).is_file():raise ValueError('Missing service page')
         title,desc=clean(item['title']),clean(item['description'])
@@ -35,11 +36,28 @@ def render(items):
             body+=f"<h2>{clean(section['heading'])}</h2><p>{clean(section['text'])}</p>"
         if len(body.split())<180:raise ValueError('Incomplete article')
         body+=f'<p><a href="{service}">Explore {service[1:-5].replace("-"," ")}</a></p>'
-        target.write_text(page(title,desc,'/guides/'+target.name,body))
+        original=page(title,desc,'/guides/'+target.name,body)
+        if not refresh:
+            target.write_text(original)
+            continue
+        # Never overwrite a page changed by its owner.
+        if target.exists() and target.read_text()!=original: continue
+        headings=[clean(section['heading']) for section in item['sections']]
+        toc='<nav data-optimized="1" aria-label="In this guide"><strong>In this guide</strong><ol>'
+        for i,h in enumerate(headings):
+            toc+=f'<li><a href="#section-{i}">{h}</a></li>'
+            body=body.replace(f'<h2>{h}</h2>',f'<h2 id="section-{i}">{h}</h2>',1)
+        body=toc+'</ol></nav>'+body
+        short=title.split(':')[0].strip()
+        if len(short)<23:short=title
+        search_title=short+' | ClearView' if len(short)<=52 else short
+        summary=desc if len(desc)>145 else desc+' Read the guide.'
+        updated=page(title,summary,'/guides/'+target.name,body)
+        target.write_text(updated.replace(f'<title>{title}</title>',f'<title>{search_title}</title>'))
     links=''
     sitemap=Path('sitemap.xml').read_text()
     for guide in sorted(OUT.glob('20??-??-??.html'),reverse=True):
-        title=re.search('<title>(.*?)</title>',guide.read_text())[1]
+        title=re.search('<h1>(.*?)</h1>',guide.read_text())[1]
         links+=f'<article><time>{guide.stem}</time><h2><a href="/guides/{guide.name}">{title}</a></h2></article>'
         for path in ['/guides/','/guides/'+guide.name]:
             if ROOT+path+'<' not in sitemap:sitemap=sitemap.replace('</urlset>',f'  <url><loc>{ROOT}{path}</loc></url>\n</urlset>')
